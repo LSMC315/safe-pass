@@ -21,6 +21,31 @@ To guarantee physical rider safety without relying on unvetted volunteers, S.A.F
 * **Licensed Commercial & Autonomous Dispatch:** Single-use prepaid vouchers dispatch vetted commercial rideshares (Uber/Lyft) or autonomous robotaxis (Waymo), which eliminate human driver interaction and remove fear of social judgment.
 * **24-Hour Encrypted Safety Escrow (Break-Glass Protocol):** While the Phase 1 prototype demonstrates immediate memory erasure upon arrival, production deployment pairs commercial carrier trip telemetry with a 24-hour time-locked encrypted escrow. If a safety emergency occurs, law enforcement with valid legal authorization can match the carrier's trip ID to the temporary token; otherwise, the key is automatically shredded forever after 24 hours.
 
+## Project Structure
+
+```text
+safe-pass/
+├── backend/
+│   ├── main.py          # FastAPI server handling one time security tokens, ephemeral RAM vault, and local AI wellness triage
+│   └── database.py      # SQLite Zero PII voucher ledger tracking funded ride pools without storing personal identity data
+├── frontend/
+│   ├── public/
+│   │   └── shield.svg   # Custom green safety shield browser tab icon
+│   ├── src/
+│   │   ├── App.jsx      # Three step low cognitive load React interface for calm safe ride requests
+│   │   ├── App.css      # Oceanic Slate and Calm Seafoam frosted glass styling
+│   │   └── main.jsx     # React application entry point
+│   ├── index.html       # Main HTML wrapper configuring the S.A.F.E. Pass tab title and shield favicon
+│   └── package.json     # Frontend dependencies and Vite development scripts
+├── .gitignore           # Excludes virtual environments, local databases, and private configuration files
+└── README.md            # Project overview, architecture, local setup guide, and milestone roadmap
+```
+
+* **Backend Folder (`backend/`):** Holds the Python server logic and database rules that issue anonymous ride tokens and scan optional wellness notes in temporary memory. *(Plain Language: The behind the scenes engine that processes safe rides without keeping personal records.)*
+* **Frontend Folder (`frontend/`):** Contains the React user interface, custom shield icon, and calming Oceanic Slate and Seafoam styles. *(Plain Language: Everything the rider sees and taps on their screen.)*
+
+
+
 ## Running Locally
 1. **Backend:**
    ```bash
