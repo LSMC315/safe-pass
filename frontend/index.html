@@ -3,8 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1d26" />
+    <meta
+      name="description"
+      content="S.A.F.E. Pass — Secure, Anonymous, Fear Free Exit. Zero-PII campus safe ride vouchers across Central Florida."
+    />
     <link rel="icon" type="image/svg+xml" href="/shield.svg" />
     <title>S.A.F.E. Pass</title>
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          if (localStorage.getItem('safepass.a11y.highContrast') === 'true') {
+            root.setAttribute('data-contrast', 'high');
+          }
+          if (localStorage.getItem('safepass.a11y.largeText') === 'true') {
+            root.setAttribute('data-text-size', 'large');
+          }
+        } catch (e) {
+          // Ignore storage access errors in restricted browsing contexts.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
