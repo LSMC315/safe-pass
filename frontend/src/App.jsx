@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import './App.css';
+
 const API_HOST = "http://" + "127.0.0.1" + ":8000";
 
 export default function App() {
   const [step, setStep] = useState(1);
-  const [pickupZone, setPickupZone] = useState('Northside Student District');
+  const [pickupZone, setPickupZone] = useState('Northside Campus District');
   const [safeDropoff, setSafeDropoff] = useState('Designated Home Zone A');
   const [guardianAlias, setGuardianAlias] = useState('Alex');
   const [statusNote, setStatusNote] = useState('');
@@ -15,7 +16,7 @@ export default function App() {
   const handleRequestRide = async () => {
     setLoading(true);
     try {
-        const response = await fetch(`${API_HOST}/api/request-ride`, {
+      const response = await fetch(`${API_HOST}/api/request-ride`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -41,10 +42,9 @@ export default function App() {
     setLoading(true);
     try {
       const response = await fetch(
-          `${API_HOST}/api/complete-ride/${rideData.trip_token}`,
+        `${API_HOST}/api/complete-ride/${rideData.trip_token}`,
         { method: 'POST' }
       );
-
       const data = await response.json();
       setWipeReceipt(data);
       setStep(4);
@@ -65,7 +65,7 @@ export default function App() {
   return (
     <div className="safe-container">
       <header className="safe-header">
-        <span className="badge">ZERO TRACKING • VOLATILE RAM PRIVACY</span>
+        <span className="badge">ZERO TRACKING • EPHEMERAL MEMORY PRIVACY</span>
         <h1>S.A.F.E. Pass</h1>
         <p className="subtitle">Secure, Anonymous, Fear Free Exit</p>
       </header>
@@ -75,7 +75,7 @@ export default function App() {
           <div className="step-view">
             <h2>You are safe here.</h2>
             <p className="calm-text">
-              Need a ride home right now? No lectures, no exact address shared with parents, and zero GPS history saved.
+              Need a ride home right now? No judgment, no exact pickup address shared, and zero trip history saved to your name.
             </p>
             <button className="primary-btn" onClick={() => setStep(2)}>
               Request Free Safe Ride
@@ -99,13 +99,13 @@ export default function App() {
               Designated Safe Dropoff
               <select value={safeDropoff} onChange={(e) => setSafeDropoff(e.target.value)}>
                 <option value="Designated Home Zone A">Designated Home Zone A</option>
-                <option value="Trusted Family Contact B">Trusted Family Contact B</option>
+                <option value="Trusted Contact Safe Zone B">Trusted Contact Safe Zone B</option>
                 <option value="24/7 Community Safe Haven">24/7 Community Safe Haven</option>
               </select>
             </label>
 
             <label>
-              First Name or Alias for Parent SMS
+              First Name or Alias for Trusted Contact SMS
               <input
                 type="text"
                 value={guardianAlias}
@@ -114,7 +114,7 @@ export default function App() {
             </label>
 
             <label>
-              Optional Wellness Check (AI Triage in RAM, wiped instantly)
+              Optional Wellness Check (Local AI Triage, wiped instantly)
               <input
                 type="text"
                 placeholder="Optional: e.g., feeling dizzy, phone at 5%"
@@ -143,16 +143,16 @@ export default function App() {
             <div className="audit-box">
               <strong>One Time Encrypted Token:</strong>
               <code>{rideData.trip_token}</code>
-              <p className="small-note">{rideData.privacy_note}</p>
+              <p className="small-note">Status note processed in ephemeral memory and discarded immediately.</p>
             </div>
 
             <div className="sms-preview">
-              <strong>Simulated Guardian SMS Sent:</strong>
+              <strong>Simulated Trusted Contact SMS Sent:</strong>
               <p>"{rideData.guardian_sms_simulation}"</p>
             </div>
 
             <button className="primary-btn" onClick={handleCompleteRide} disabled={loading}>
-              {loading ? 'Wiping Memory...' : 'Arrived Safely • Wipe RAM Data'}
+              {loading ? 'Purging Memory...' : 'Arrived Safely • Purge Ephemeral Data'}
             </button>
           </div>
         )}
